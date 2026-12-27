@@ -12,7 +12,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-server-339933.svg?logo=node.js&logoColor=white)](#项目结构)
 [![Flutter](https://img.shields.io/badge/Flutter-Android%20App-02569B.svg?logo=flutter&logoColor=white)](client/README.md)
 
-[下载](#下载) · [快速开始](#快速开始服务器电脑) · [功能一览](#功能一览) · [安全须知](#安全须知请认真看) · [视频转码](#视频转码v2-新增) · [更新日志](#更新日志)
+[下载](#下载) · [快速开始](#快速开始服务器电脑) · [功能一览](#功能一览) · [📖 功能详解（带截图）](docs/FEATURES.md) · [安全须知](#安全须知请认真看) · [视频转码](#视频转码v2-新增) · [更新日志](#更新日志)
 
 </div>
 
@@ -32,6 +32,8 @@
 | `FamilyNAS-v2.0.1.apk` | 安卓 App 通用包 |
 
 ## 功能一览
+
+> 📖 每个功能具体怎么用、界面长什么样，见 **[功能详解（带截图）](docs/FEATURES.md)**。
 
 | 功能 | 说明 |
 | --- | --- |
