@@ -1,0 +1,8 @@
+# 保持简单：不引入 flutter_lints 依赖，避免构建机上多一步解析。
+analyzer:
+  errors:
+    unused_import: warning
+    unused_local_variable: warning
+  exclude:
+    - build/**
+    - android/**

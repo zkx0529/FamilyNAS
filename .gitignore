@@ -1,0 +1,58 @@
+# ===== FamilyNAS: never commit data, secrets, caches or release binaries =====
+
+# Server runtime data (accounts DB, sessions, trash, caches, logs, backups)
+server/data/
+server/data-backup*/
+data/
+data-backup*/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+
+# Bundled binaries (ffmpeg / node runtime ship in the release zip, not in git)
+server/tools/
+server/runtime/
+releases/
+*.apk
+*.aab
+*.zip
+*.exe
+
+# Secrets / signing
+.env
+.env.*
+!.env.example
+key.properties
+*.keystore
+*.jks
+*.pem
+*.key
+
+# Node / web build
+node_modules/
+web/dist/
+server/public/
+
+# Flutter / Android build
+client/build/
+client/.dart_tool/
+client/.flutter-plugins-dependencies
+client/.pub-cache/
+client/.pub/
+client/android/.gradle/
+client/android/local.properties
+client/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+client/android/captures/
+client/coverage/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+{
+  "description": "FamilyNAS 家庭迷你 NAS 服务端（零运行时依赖，仅 Node 内置模块）",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "name": "familynas-server",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/smoke.mjs && node test/transcode.mjs"
+  },
+  "type": "module",
+  "version": "2.0.1"
+}
