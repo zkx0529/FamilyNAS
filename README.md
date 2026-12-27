@@ -1,10 +1,54 @@
+<div align="center">
+
+<img src="client/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="FamilyNAS logo">
+
 # FamilyNAS 家庭微型 NAS
 
-把一台 Windows 电脑变成家庭文件中心：家人用浏览器或安卓 App 登录后，就能看电脑里共享出来的照片、视频、音乐和文档，也能搜索、下载、上传。删除的文件先进回收站，不会直接消失。
+**把一台 Windows 电脑变成家庭文件中心，浏览器 / 安卓 App 随时访问家里的照片、视频、音乐和文档。**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Android-lightgrey.svg)](#下载)
+[![Version](https://img.shields.io/badge/Version-v2.0.1-green.svg)](https://github.com/zkx0529/FamilyNAS/releases)
+[![Node.js](https://img.shields.io/badge/Node.js-server-339933.svg?logo=node.js&logoColor=white)](#项目结构)
+[![Flutter](https://img.shields.io/badge/Flutter-Android%20App-02569B.svg?logo=flutter&logoColor=white)](client/README.md)
+
+[下载](#下载) · [快速开始](#快速开始服务器电脑) · [功能一览](#功能一览) · [安全须知](#安全须知请认真看) · [视频转码](#视频转码v2-新增) · [更新日志](#更新日志)
+
+</div>
+
+> [!WARNING]
+> **只在家里局域网使用。不要在路由器上做端口映射把 8787 端口暴露到公网**——这是家庭工具，没有为公网攻击做防护。想在外面访问，用 Tailscale 之类的组网工具连回家里的网络，再用局域网地址打开。
+
+家人用浏览器或安卓 App 登录后，就能看电脑里共享出来的照片、视频、音乐和文档，也能搜索、下载、上传。删除的文件先进回收站，不会直接消失。
+
+## 下载
+
+服务端发布包和安卓 APK 都在 **[GitHub Releases](https://github.com/zkx0529/FamilyNAS/releases/latest)** 里下载，不在仓库源码中：
+
+| 文件 | 用途 |
+| --- | --- |
+| `FamilyNAS-server-v2.0.1.zip` | 服务端发布包（自带运行环境，解压双击 `start.bat` 即可） |
+| `FamilyNAS-v2.0.1-arm64.apk` | 安卓 App，适用于绝大多数安卓手机 |
+| `FamilyNAS-v2.0.1.apk` | 安卓 App 通用包 |
+
+## 功能一览
+
+| 功能 | 说明 |
+| --- | --- |
+| 分类浏览 | 首页大按钮：视频 / 图片 / 音频 / 文档 / 最近添加 / 收藏，下面是共享文件夹 |
+| 搜索 | 按文件名找文件 |
+| 预览播放 | 图片、视频、音频在线预览；PDF、TXT、Markdown 可直接预览 |
+| 视频转码 | 播不了的格式（MKV、HEVC、RMVB 等）自动转码边转边播（HLS），可切换原画 / 1080p / 720p / 480p |
+| 字幕 | 外挂字幕（.srt/.ass）和内嵌文本字幕可在播放器里选择 |
+| 上传 / 下载 | 家人可按权限上传、下载文件 |
+| 回收站 | 删除的文件先进回收站，管理员确认后才能彻底删除 |
+| 账号权限 | 每位家人一个账号；新用户默认无权访问任何共享，查看 / 下载 / 上传 / 删除按需单独授权 |
+| 安卓 App | 输入服务器地址或扫管理页二维码连接，地址会记住 |
+| 二维码连接 | 管理页有二维码，手机扫码就能打开网页端 |
 
 ## 快速开始（服务器电脑）
 
-1. 解压发布包（或打开项目里的 `server` 文件夹），双击 **`start.bat`**。
+1. 从 [Releases](https://github.com/zkx0529/FamilyNAS/releases/latest) 下载服务端 zip 并解压（或打开项目里的 `server` 文件夹），双击 **`start.bat`**。
    - 发布包自带运行环境，不需要另外安装软件。
    - 如果用的是项目源码版且电脑没装 Node.js，请先到 nodejs.org 安装 LTS 版。
 2. 黑色窗口会显示访问地址，例如 `http://192.168.1.100:8787`。**这个窗口不要关**，关了服务就停了（最小化即可）。
@@ -18,7 +62,7 @@
 ## 家人怎么访问
 
 - **浏览器**：手机/电脑连家里 Wi-Fi，打开 `http://<服务器IP>:8787` 登录即可。管理页有二维码，手机扫码就能打开。
-- **安卓 App**：安装 `releases` 里的 APK，首次输入服务器地址（例如 `192.168.1.100:8787`）或扫管理页二维码，然后登录。地址会记住，下次直接进。
+- **安卓 App**：从 [Releases](https://github.com/zkx0529/FamilyNAS/releases/latest) 下载 APK 安装，首次输入服务器地址（例如 `192.168.1.100:8787`）或扫管理页二维码，然后登录。地址会记住，下次直接进。
 
 登录后首页有大按钮：**视频 / 图片 / 音频 / 文档 / 最近添加 / 收藏**，下面是共享文件夹。也可以用搜索按文件名找文件。
 
@@ -29,7 +73,10 @@
 1. 打开「Windows 安全中心 → 防火墙和网络保护 → 允许应用通过防火墙」；
 2. 找到 Node.js（或发布包里的 node.exe），勾选「专用」；
 3. 或者以管理员身份运行 PowerShell 执行：
-   `New-NetFirewallRule -DisplayName "FamilyNAS" -Direction Inbound -Protocol TCP -LocalPort 8787 -Action Allow -Profile Private`
+
+   ```powershell
+   New-NetFirewallRule -DisplayName "FamilyNAS" -Direction Inbound -Protocol TCP -LocalPort 8787 -Action Allow -Profile Private
+   ```
 
 只允许**专用网络**即可，不要勾选公用网络。
 
@@ -68,10 +115,24 @@ FamilyNAS/
 ├── web/        网页端源码（React + Vite）
 ├── client/     安卓 App 源码（Flutter，com.kai.familynas）
 ├── docs/       API 契约文档
-└── releases/   发布包（服务端 zip + 安卓 APK）
+└── releases/   本地发布包目录（不进 git，发布走 GitHub Releases）
 ```
 
-开发命令：先构建网页 `cd web && npm install && npm run build`（产物进 `server/public/`），再启动服务端 `cd server && node src/index.js`；测试 `node server/test/smoke.mjs` 与 `node server/test/transcode.mjs`；安卓构建见 `client/README.md`。发布包/APK 不进 git 仓库，走 GitHub Releases；账号数据、缓存、密钥同样不进仓库（见根目录 `.gitignore`）。
+开发命令：
+
+```bash
+# 先构建网页（产物进 server/public/）
+cd web && npm install && npm run build
+
+# 再启动服务端
+cd server && node src/index.js
+
+# 测试
+node server/test/smoke.mjs
+node server/test/transcode.mjs
+```
+
+安卓构建见 [client/README.md](client/README.md)，接口契约见 [docs/API.md](docs/API.md)。发布包/APK 不进 git 仓库，走 [GitHub Releases](https://github.com/zkx0529/FamilyNAS/releases)；账号数据、缓存、密钥同样不进仓库（见根目录 `.gitignore`）。
 
 ## 已知限制 / 后续计划
 
@@ -86,7 +147,7 @@ FamilyNAS/
 
 ## 更新日志
 
-- **2.0.1**（2026-12-27）：清理界面与文档中的个人化示例（用户名、局域网地址、本地工具路径改为通用示例），补充 GitHub 发布前的忽略规则；功能不变。
+- **2.0.1**（2026-12-27）：清理界面与文档中的个人化示例（用户名、局域网地址、本地工具路径改为通用示例），补充 GitHub 发布前的忽略规则，优化 README 展示；功能不变。
 
 - **2.0.0**（2026-12-26）：视频转码——ffprobe 探测与直放判定、HLS 转码（QSV 优先、失败回退软件编码）、原画/1080p/720p/480p 切换、外挂+内嵌字幕、转码缓存与后台管理、视频封面/图片缩略图；发布包自带 ffmpeg。网页端与安卓 App 同步更新。
 - **1.0.0**（2026-12-26）：首版——共享文件夹、账号权限、分类浏览、搜索、媒体预览、上传、回收站、安卓 App。
