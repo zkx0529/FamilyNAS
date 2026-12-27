@@ -12,7 +12,13 @@
 [![Node.js](https://img.shields.io/badge/Node.js-server-339933.svg?logo=node.js&logoColor=white)](#项目结构)
 [![Flutter](https://img.shields.io/badge/Flutter-Android%20App-02569B.svg?logo=flutter&logoColor=white)](client/README.md)
 
-[下载](#下载) · [快速开始](#快速开始服务器电脑) · [功能一览](#功能一览) · [📖 功能详解（带截图）](docs/FEATURES.md) · [安全须知](#安全须知请认真看) · [视频转码](#视频转码v2-新增) · [更新日志](#更新日志)
+[下载](#下载) · [快速开始](#快速开始服务器电脑) · [功能一览](#功能一览) · [安全须知](#安全须知请认真看) · [视频转码](#视频转码v2-新增) · [更新日志](#更新日志)
+
+### 📖 [功能详解（带界面截图）→](docs/FEATURES.md)
+
+**每个功能具体怎么用、界面长什么样，点上面看图文详解。**
+
+<a href="docs/FEATURES.md"><img src="docs/images/home.png" width="720" alt="FamilyNAS 首页界面，点击查看功能详解"></a>
 
 </div>
 
